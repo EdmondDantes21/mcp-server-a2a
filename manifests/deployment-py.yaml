@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-agent-backend
+  labels:
+    app: portal-agent-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portal-agent-backend
+  template:
+    metadata:
+      labels:
+        app: portal-agent-backend
+    spec:
+      containers:
+      - name: portal-agent-backend
+        image: redi21/mcp-a2a-py:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5050
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal-agent-backend
+spec:
+  selector:
+    app: portal-agent-backend
+  ports:
+  - port: 5050
+    targetPort: 5050  
+  type: ClusterIP
